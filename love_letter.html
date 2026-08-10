@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title> চিঠি ❤️</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        #f9eafa,
+        #f1ddf8
+    );
+
+    font-family:
+    "Nirmala UI",
+    "Noto Sans Bengali",
+    Arial,
+    sans-serif;
+
+    overflow:hidden;
+}
+
+.container{
+    width:100%;
+    text-align:center;
+}
+
+
+/* TITLE */
+
+.title{
+    color:#aa2050;
+    font-size:30px;
+    font-weight:bold;
+    margin-bottom:75px;
+}
+
+
+/* ENVELOPE */
+
+.envelope{
+    position:relative;
+    width:370px;
+    height:235px;
+    margin:auto;
+}
+
+
+/* ENVELOPE BODY */
+
+.back{
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:370px;
+    height:235px;
+
+    background:#f47e99;
+
+    border-radius:8px;
+
+    box-shadow:
+    0 16px 30px rgba(100,30,70,.18);
+
+    z-index:1;
+}
+
+
+/* LETTER */
+
+.letter{
+    position:absolute;
+
+    width:315px;
+    height:215px;
+
+    left:27px;
+    top:18px;
+
+    background:#fffdf5;
+
+    border-radius:6px;
+
+    padding:24px 20px;
+
+    color:#444;
+
+    text-align:center;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,.15);
+
+    z-index:2;
+
+    transform:translateY(0);
+
+    transition:
+    transform 1.65s
+    cubic-bezier(.18,.72,.2,1);
+}
+
+.letter h2{
+    margin:0 0 12px;
+    color:#d53b63;
+    font-size:23px;
+}
+
+.letter p{
+    margin:0;
+    font-size:15px;
+    line-height:1.7;
+}
+
+
+/* =================================================
+   ENVELOPE COVER
+   CLOSED STATE ME LETTER KO 100% COVER KAREGA
+================================================= */
+
+.pocket{
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:370px;
+    height:235px;
+
+    background:#ed718d;
+
+    border-radius:8px;
+
+    z-index:5;
+
+    transition:
+    z-index 0s;
+}
+
+
+/* Envelope ke front ka V design */
+
+.pocket::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    bottom:0;
+
+    width:100%;
+    height:62%;
+
+    background:#df5f7b;
+
+    clip-path:
+    polygon(
+        0 100%,
+        50% 0,
+        100% 100%
+    );
+
+    opacity:.65;
+}
+
+
+/* =================================================
+   OPEN HONE PAR COVER PEECHE CHALA JAYEGA
+================================================= */
+
+.envelope.open .pocket{
+    z-index:3;
+}
+
+
+/* =================================================
+   FLAP
+================================================= */
+
+.flap{
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:370px;
+    height:145px;
+
+    background:#df607d;
+
+    clip-path:
+    polygon(
+        0 0,
+        100% 0,
+        50% 86%
+    );
+
+    transform-origin:top center;
+
+    transform:
+    rotateX(0deg);
+
+    transition:
+    transform 1s
+    cubic-bezier(.25,.75,.2,1);
+
+    z-index:7;
+
+    backface-visibility:hidden;
+}
+
+
+/* OPEN */
+
+.envelope.open .flap{
+
+    transform:
+    rotateX(180deg);
+
+    z-index:2;
+}
+
+
+/* =================================================
+   HEART SEAL
+================================================= */
+
+.seal{
+    position:absolute;
+
+    left:50%;
+    top:105px;
+
+    width:58px;
+    height:58px;
+
+    z-index:10;
+
+    transform:
+    translateX(-50%)
+    rotate(-45deg);
+
+    background:#d71955;
+
+    border-radius:
+    8px 0 8px 0;
+
+    box-shadow:
+    0 4px 8px rgba(100,0,35,.25);
+
+    transition:
+    opacity .45s,
+    transform .5s;
+}
+
+.seal::before,
+.seal::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:58px;
+    height:58px;
+
+    background:#d71955;
+
+    border-radius:50%;
+}
+
+.seal::before{
+    left:0;
+    top:-29px;
+}
+
+.seal::after{
+    left:29px;
+    top:0;
+}
+
+
+/* OPEN SEAL */
+
+.envelope.open .seal{
+
+    opacity:0;
+
+    transform:
+    translateX(-50%)
+    rotate(-45deg)
+    scale(.3);
+}
+
+
+/* =================================================
+   LETTER OPEN
+================================================= */
+
+.envelope.open .letter{
+
+    transform:
+    translateY(-180px);
+
+    z-index:8;
+}
+
+
+/* =================================================
+   FLYING HEARTS
+================================================= */
+
+.love{
+
+    position:absolute;
+
+    left:50%;
+    top:55%;
+
+    font-size:38px;
+
+    opacity:0;
+
+    z-index:20;
+
+    pointer-events:none;
+
+    --x:0px;
+    --r:0deg;
+}
+
+.l1{
+    --x:-125px;
+    --r:-25deg;
+}
+
+.l2{
+    --x:-70px;
+    --r:18deg;
+}
+
+.l3{
+    --x:0px;
+    --r:-10deg;
+}
+
+.l4{
+    --x:70px;
+    --r:20deg;
+}
+
+.l5{
+    --x:125px;
+    --r:-18deg;
+}
+
+
+@keyframes loveFly{
+
+    0%{
+        opacity:0;
+
+        transform:
+        translate(-50%,20px)
+        scale(.2);
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    70%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+
+        transform:
+        translate(
+            calc(-50% + var(--x)),
+            -240px
+        )
+        scale(1.2)
+        rotate(var(--r));
+    }
+}
+
+
+.envelope.open .love{
+
+    animation:
+    loveFly 1.8s ease-out forwards;
+}
+
+.envelope.open .l1{
+    animation-delay:.05s;
+}
+
+.envelope.open .l2{
+    animation-delay:.22s;
+}
+
+.envelope.open .l3{
+    animation-delay:.10s;
+}
+
+.envelope.open .l4{
+    animation-delay:.30s;
+}
+
+.envelope.open .l5{
+    animation-delay:.18s;
+}
+
+
+/* =================================================
+   BUTTONS
+================================================= */
+
+.buttons{
+    margin-top:110px;
+}
+
+button{
+
+    min-width:135px;
+
+    padding:13px 28px;
+
+    margin:0 5px;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+button:hover{
+    transform:scale(1.04);
+}
+
+.open-btn{
+
+    background:#d94363;
+
+    color:white;
+
+    border:
+    2px solid #d94363;
+}
+
+.close-btn{
+
+    background:white;
+
+    color:#d94363;
+
+    border:
+    2px solid #d94363;
+}
+
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+    .envelope{
+        transform:scale(.82);
+    }
+
+    .title{
+        font-size:26px;
+        margin-bottom:65px;
+    }
+
+    .buttons{
+        margin-top:75px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<div class="title">
+❤️ চিঠি
+</div>
+
+
+<div
+class="envelope"
+id="envelope">
+
+
+<!-- BACK -->
+
+<div class="back"></div>
+
+
+<!-- LETTER -->
+
+<div class="letter">
+
+<h2>
+প্রিয় তুমি ❤️
+</h2>
+
+<p>
+
+জানি না এই কথাগুলো
+কীভাবে বলব,
+তাই চিঠির পাতায়
+লিখে দিলাম।
+
+<br><br>
+
+তোমার হাসিটা আমার
+খারাপ দিনকেও
+একটু সুন্দর করে দেয়।
+
+<br>
+
+সবসময় ভালো থেকো,
+হাসিখুশি থেকো। 🌸
+
+<br><br>
+
+— ইতি,
+Ami❤️
+
+</p>
+
+</div>
+
+
+<!-- ENVELOPE FULL COVER -->
+
+<div class="pocket"></div>
+
+
+<!-- FLAP -->
+
+<div class="flap"></div>
+
+
+<!-- HEART -->
+
+<div class="seal"></div>
+
+
+<!-- FLYING HEARTS -->
+
+<div class="love l1">❤️</div>
+<div class="love l2">💕</div>
+<div class="love l3">💖</div>
+<div class="love l4">💗</div>
+<div class="love l5">🌸</div>
+
+
+</div>
+
+
+<div class="buttons">
+
+<button
+class="open-btn"
+onclick="openLetter()">
+
+💌 OPEN
+
+</button>
+
+
+<button
+class="close-btn"
+onclick="closeLetter()">
+
+CLOSE
+
+</button>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+const envelope =
+document.getElementById("envelope");
+
+
+function openLetter(){
+
+    envelope.classList.add("open");
+
+}
+
+
+function closeLetter(){
+
+    envelope.classList.remove("open");
+
+}
+
+</script>
+
+
+</body>
+</html>
